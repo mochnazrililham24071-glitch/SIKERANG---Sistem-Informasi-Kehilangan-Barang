@@ -1,0 +1,276 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================================================================
+   SIKERANG design system — disalin 1:1 dari <style> prototipe index.html
+   (scrollbar, Soft Eye-Care Light, Low-Glare Dark Mode, Kerang Kipas, Sidebar)
+   ========================================================================= */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #E5EAF0;
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+.pin-glow {
+  filter: drop-shadow(0 0 6px rgba(38, 214, 232, 0.55));
+}
+
+/* Soft Eye-Care Light Surface (Reduces Pure White Glare in Dim Rooms) */
+html:not(.dark) main .bg-white,
+html:not(.dark) #voucherQrModal .bg-white,
+html:not(.dark) #editProfilModal .bg-white,
+html:not(.dark) #chatInfoModal .bg-white {
+  background-color: #FAFBFD;
+}
+
+/* Low-Glare Eye-Care Dark Mode (Soft Charcoal Slate, Zero Halation) */
+html.dark body {
+  background-color: #0C1420;
+  color: #E2E8F0;
+}
+html.dark ::-webkit-scrollbar-track {
+  background: #0C1420;
+}
+html.dark ::-webkit-scrollbar-thumb {
+  background: #283A52;
+}
+html.dark main .bg-white,
+html.dark nav.fixed,
+html.dark #voucherQrModal .bg-white:not(.qr-code-box),
+html.dark #editProfilModal .bg-white,
+html.dark #chatInfoModal .bg-white {
+  background-color: #142030 !important;
+}
+html.dark .bg-white\/95,
+html.dark .bg-white\/90 {
+  background-color: rgba(20, 32, 48, 0.96) !important;
+}
+html.dark .qr-code-box {
+  background-color: #F8FAFC !important;
+}
+html.dark main .bg-navySidebar {
+  background-color: #0D8A99 !important;
+  color: #FFFFFF !important;
+}
+html.dark main .border-navySidebar {
+  border-color: #0D8A99 !important;
+}
+html.dark .bg-slate-50,
+html.dark .bg-slate-100,
+html.dark .bg-slate-200\/70,
+html.dark .bg-slate-200\/80,
+html.dark .bg-\[\#F4F6F5\],
+html.dark .hover\:bg-slate-50:hover,
+html.dark .hover\:bg-slate-100:hover,
+html.dark .hover\:bg-slate-200\/70:hover,
+html.dark .hover\:bg-red-50\/60:hover {
+  background-color: #1B2A3E !important;
+}
+html.dark .text-slate-900,
+html.dark main .text-navySidebar {
+  color: #F8FAFC !important;
+}
+html.dark .text-slate-800,
+html.dark .text-slate-700,
+html.dark .hover\:text-slate-900:hover,
+html.dark .hover\:text-slate-800:hover {
+  color: #E2E8F0 !important;
+}
+html.dark .text-slate-600,
+html.dark .text-slate-500 {
+  color: #A3B3C6 !important;
+}
+html.dark .border-cardBorder,
+html.dark .border-slate-300,
+html.dark .border-slate-200,
+html.dark .border-slate-200\/90,
+html.dark .border-slate-100,
+html.dark .divide-slate-200 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #283B54 !important;
+}
+html.dark .border-slate-900 {
+  border-color: #38B6C4 !important;
+}
+html.dark .bg-cyanBrand-header,
+html.dark .bg-cyanBrand-header span {
+  background-color: #163A4A !important;
+  color: #E0F7FA !important;
+}
+html.dark .bg-cyanBrand-soft,
+html.dark .bg-cyanBrand-soft\/70,
+html.dark .hover\:bg-cyanBrand-soft\/40:hover,
+html.dark .hover\:bg-cyanBrand-soft\/30:hover {
+  background-color: rgba(13, 138, 153, 0.22) !important;
+}
+html.dark .text-cyanBrand-dark {
+  color: #67E8F9 !important;
+}
+html.dark .text-teal-800 {
+  color: #5EEAD4 !important;
+}
+html.dark .bg-emerald-50 {
+  background-color: rgba(16, 185, 129, 0.18) !important;
+}
+html.dark .border-emerald-200 {
+  border-color: rgba(52, 211, 153, 0.35) !important;
+}
+html.dark .text-emerald-700 {
+  color: #6EE7B7 !important;
+}
+html.dark .text-red-600 {
+  color: #FCA5A5 !important;
+}
+html.dark .bg-amber-50 {
+  background-color: rgba(245, 158, 11, 0.2) !important;
+}
+html.dark .border-amber-300 {
+  border-color: rgba(251, 191, 36, 0.42) !important;
+}
+html.dark .text-amber-800,
+html.dark .text-amber-700 {
+  color: #FCD34D !important;
+}
+html.dark .bg-cyanBrand-soft\/35 {
+  background-color: rgba(13, 138, 153, 0.24) !important;
+}
+html.dark .bg-slate-50\/70 {
+  background-color: #1B2A3E !important;
+}
+html.dark .bg-slate-200 {
+  background-color: #26384F !important;
+}
+html.dark .bg-coralBrand-soft {
+  background-color: rgba(217, 90, 59, 0.22) !important;
+}
+html.dark .text-coralBrand,
+html.dark .text-coralBrand-orange,
+html.dark .text-coralBrand-text {
+  color: #FFA082 !important;
+}
+html.dark .border-coralBrand-border {
+  border-color: rgba(255, 160, 130, 0.35) !important;
+}
+html.dark input,
+html.dark textarea,
+html.dark select {
+  background-color: #1A293D !important;
+  color: #F8FAFC !important;
+  border-color: #2E4461 !important;
+}
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #7C8FA6 !important;
+}
+html.dark .nav-mobile-icon.bg-navySidebar {
+  background-color: #0D8A99 !important;
+  border-color: #142030 !important;
+}
+html.dark .nav-mobile-label.text-navySidebar {
+  color: #67E8F9 !important;
+}
+
+/* Scallop Shell Fan (Kerang Kipas) Mobile Navigation */
+#mobileFanTrigger {
+  transition: transform 0.34s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.25s ease;
+  filter: drop-shadow(0 10px 22px rgba(11, 25, 44, 0.36));
+}
+html.dark #mobileFanTrigger {
+  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.55));
+}
+#mobileFanShellBackplate {
+  transform-origin: 50% 88%;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+}
+.fan-menu-item {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(0.3);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 0.44s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 0.26s ease;
+}
+#mobileFanRoot[data-open="true"] .fan-menu-item {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(calc(-50% + var(--fan-x)), calc(-50% + var(--fan-y))) scale(1);
+}
+#mobileFanRoot[data-open="true"] .fan-menu-item:nth-child(1) { transition-delay: 0.01s; }
+#mobileFanRoot[data-open="true"] .fan-menu-item:nth-child(2) { transition-delay: 0.04s; }
+#mobileFanRoot[data-open="true"] .fan-menu-item:nth-child(3) { transition-delay: 0.07s; }
+#mobileFanRoot[data-open="true"] .fan-menu-item:nth-child(4) { transition-delay: 0.10s; }
+#mobileFanRoot[data-open="true"] .fan-menu-item:nth-child(5) { transition-delay: 0.13s; }
+#mobileFanRoot[data-open="true"] .fan-menu-item:nth-child(6) { transition-delay: 0.16s; }
+
+/* Circular Pearl Feature Nodes (Lingkaran Penuh) */
+.fan-shell-petal {
+  border-radius: 9999px;
+  box-shadow: 0 8px 20px rgba(11, 25, 44, 0.22);
+}
+html.dark .fan-shell-petal:not(.is-active-shell) {
+  background-color: #142030 !important;
+  color: #F1F5F9 !important;
+  border-color: #2E4461 !important;
+}
+html.dark .fan-shell-label:not(.is-active-shell-label) {
+  background-color: #142030 !important;
+  color: #F1F5F9 !important;
+  border-color: #2E4461 !important;
+}
+
+/* Desktop Collapsible Sidebar & 90-Degree Rotating Scallop Shell */
+#desktopSidebar {
+  transition: width 0.36s cubic-bezier(0.22, 1, 0.36, 1), padding 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+#desktopSidebarLogoSvg {
+  transition:
+    transform 0.52s cubic-bezier(0.34, 1.56, 0.64, 1),
+    width 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    margin 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+#desktopSidebar[data-collapsed="true"] #desktopSidebarLogoSvg {
+  transform: rotate(90deg);
+}
+#desktopSidebar[data-collapsed="false"] #desktopSidebarLogoSvg {
+  transform: rotate(0deg);
+}
+#desktopSidebarBrandText {
+  transition: opacity 0.24s ease, max-height 0.32s ease, margin 0.32s ease;
+}
+
+/* ---------------- Tambahan produksi (tidak mengubah tampilan prototipe) ---------------- */
+html { -webkit-tap-highlight-color: transparent; }
+body { font-family: var(--font-jakarta), 'Plus Jakarta Sans', var(--font-inter), Inter, sans-serif; }
+
+/* Teks pada SVG denah memakai font brand (atribut font-family di SVG kalah dari CSS) */
+#petaMapViewport svg text { font-family: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif; }
+
+/* PWA standalone: beri ruang untuk notch / home-indicator */
+@media (display-mode: standalone) {
+  body { padding-top: env(safe-area-inset-top); }
+}
+#mobileFanRoot { bottom: calc(1rem + env(safe-area-inset-bottom)); }
+
+/* Hormati preferensi kurangi gerak */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* Fokus keyboard yang jelas */
+:focus-visible { outline: 2px solid #26D6E8; outline-offset: 2px; }
+input:focus-visible, textarea:focus-visible, select:focus-visible { outline: none; }
