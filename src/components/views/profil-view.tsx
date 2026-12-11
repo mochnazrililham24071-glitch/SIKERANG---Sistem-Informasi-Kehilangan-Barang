@@ -105,8 +105,8 @@ export function ProfilView({ stats, vouchers }: Props) {
 
           <div className="bg-white rounded-2xl border border-cardBorder divide-y divide-slate-200 overflow-hidden">
             <button type="button" onClick={toggle} className="w-full px-5 py-3.5 flex items-center justify-between text-left hover:bg-slate-50 text-xs font-bold text-slate-800 cursor-pointer">
-              <span className="flex items-center gap-3"><ThemeIcon className="w-4 h-4 text-cyanBrand-dark" /><span>Tampilan Layar (Anti-Silau)</span></span>
-              <span className="px-2.5 py-0.5 rounded-full bg-cyanBrand-soft text-cyanBrand-dark text-[11px] font-extrabold">{isDark ? 'Mode Gelap Aktif' : 'Mode Terang Lembut'}</span>
+              <span className="flex items-center gap-3"><ThemeIcon className="w-4 h-4 text-cyanBrand-dark" /><span>Tampilan Layar</span></span>
+              <span className="px-2.5 py-0.5 rounded-full bg-cyanBrand-soft text-cyanBrand-dark text-[11px] font-extrabold">{isDark ? 'Mode Gelap Aktif' : 'Mode Terang'}</span>
             </button>
             <Link href="/poin-hadiah" prefetch={true} className="w-full px-5 py-3.5 flex items-center gap-3 text-left hover:bg-slate-50 text-xs font-bold text-slate-800 cursor-pointer"><Gift className="w-4 h-4 text-slate-700" /><span>Poin &amp; Hadiah</span></Link>
             <Link prefetch={true} href="/peta" className="w-full px-5 py-3.5 flex items-center gap-3 text-left hover:bg-slate-50 text-xs font-bold text-slate-800 cursor-pointer"><MapIcon className="w-4 h-4 text-slate-700" /><span>Peta Kampus</span></Link>
