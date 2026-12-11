@@ -31,7 +31,7 @@ export function LoginForm({ redirect, notice }: { redirect: string; notice?: str
   const registerHref = `/register?redirect=${encodeURIComponent(redirect)}`;
   return (
     <div className="bg-white rounded-2xl border border-cardBorder p-6 sm:p-7 space-y-5 shadow-sm">
-      <div>
+      <div className="text-center">
         <h1 className="text-[24px] font-extrabold text-slate-900 tracking-tight">Masuk</h1>
         <p className="text-xs sm:text-sm text-slate-500 mt-0.5">Masuk untuk melapor, mengklaim, dan mengumpulkan poin.</p>
       </div>
@@ -75,7 +75,7 @@ export function RegisterForm({ redirect }: { redirect: string }) {
 
   return (
     <div className="bg-white rounded-2xl border border-cardBorder p-6 sm:p-7 space-y-5 shadow-sm">
-      <div>
+      <div className="text-center">
         <h1 className="text-[24px] font-extrabold text-slate-900 tracking-tight">Daftar</h1>
         <p className="text-xs sm:text-sm text-slate-500 mt-0.5">Buat akun SIKERANG untuk civitas akademika UIN Gus Dur.</p>
       </div>
@@ -111,7 +111,7 @@ export function ForgotForm() {
   const [state, action, pending] = useActionState(forgotPasswordAction, initial);
   return (
     <div className="bg-white rounded-2xl border border-cardBorder p-6 sm:p-7 space-y-5 shadow-sm">
-      <div>
+      <div className="text-center">
         <h1 className="text-[24px] font-extrabold text-slate-900 tracking-tight">Lupa Password</h1>
         <p className="text-xs sm:text-sm text-slate-500 mt-0.5">Masukkan email akun Anda. Kami kirim tautan untuk mengatur ulang password.</p>
       </div>

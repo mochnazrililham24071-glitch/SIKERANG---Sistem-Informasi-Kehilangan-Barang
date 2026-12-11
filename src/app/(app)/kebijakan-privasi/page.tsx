@@ -1,5 +1,5 @@
 import { ShieldCheck } from 'lucide-react';
-import { SITE, hasPlaceholder } from '@/lib/site-config';
+import { SITE } from '@/lib/site-config';
 import { InfoMain, InfoPageHeader } from '@/components/info-page';
 
 export const metadata = { title: 'Kebijakan Privasi' };
@@ -97,9 +97,6 @@ export default function KebijakanPrivasiPage() {
         <h3 className="text-sm font-extrabold text-slate-900 mb-1">Pertanyaan atau Permintaan Data Pribadi?</h3>
         <p>Hubungi <b>{SITE.managerName}</b> — Email: <b>{SITE.contactEmail}</b>{SITE.contactWhatsApp ? <> • WhatsApp: <b>{SITE.contactWhatsApp}</b></> : null}</p>
         <p>Layanan tatap muka: {SITE.contactPlace}</p>
-        {(hasPlaceholder(SITE.managerName) || hasPlaceholder(SITE.contactEmail)) && (
-          <p className="text-[11px] font-bold text-coralBrand-text">Catatan pengembang: data kontak belum diisi — ubah di src/lib/site-config.ts.</p>
-        )}
       </section>
     </InfoMain>
   );

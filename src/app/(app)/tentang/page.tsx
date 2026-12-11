@@ -1,5 +1,5 @@
 import { Compass, Gift, LayoutGrid, MapPin, MessageSquare, Moon, ShieldCheck, Sparkles, type LucideIcon } from 'lucide-react';
-import { SITE, hasPlaceholder } from '@/lib/site-config';
+import { SITE } from '@/lib/site-config';
 import { SikerangMark } from '@/components/svg/sikerang-mark';
 import { InfoMain, InfoPageHeader } from '@/components/info-page';
 
@@ -107,9 +107,6 @@ export default function TentangPage() {
         <p>Dikelola oleh <b>{SITE.managerName}</b></p>
         <p>Email: <b>{SITE.contactEmail}</b>{SITE.contactWhatsApp ? <> • WhatsApp: <b>{SITE.contactWhatsApp}</b></> : null}</p>
         <p>Layanan tatap muka: {SITE.contactPlace}</p>
-        {(hasPlaceholder(SITE.managerName) || hasPlaceholder(SITE.contactEmail)) && (
-          <p className="text-[11px] font-bold text-coralBrand-text">Catatan pengembang: data kontak belum diisi — ubah di src/lib/site-config.ts.</p>
-        )}
       </section>
     </InfoMain>
   );

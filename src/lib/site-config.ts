@@ -10,14 +10,11 @@ export const SITE = {
   fullName: 'Sistem Informasi Kehilangan Barang',
   institution: 'UIN K.H. Abdurrahman Wahid Pekalongan (UIN Gus Dur)',
 
-  // GANTI: unit/bagian kampus yang mengelola aplikasi ini (contoh: UPT TIPD, Kemahasiswaan, Biro AUAK)
-  managerName: 'GANTI — nama unit pengelola SIKERANG',
-  // GANTI: email resmi untuk pertanyaan, aduan, dan permintaan data pribadi
-  contactEmail: 'GANTI-dengan-email-resmi@uingusdur.ac.id',
+  managerName: 'Moch. Nazril Ilham',
+  contactEmail: 'moch.nazril.ilham24071@mhs.uingusdur.ac.id',
   // GANTI: nomor WhatsApp admin (format 08xx) — kosongkan ('') bila tidak ingin ditampilkan
   contactWhatsApp: '',
-  // GANTI: lokasi layanan/pos pengaduan yang bisa dikunjungi pengguna
-  contactPlace: 'GANTI — contoh: Pos Satpam / Ruang Kemahasiswaan, Kampus 2 Rowolaku, Kajen',
+  contactPlace: 'Pos Satpam / Ruang Kemahasiswaan, Kampus 2 Rowolaku, Kajen',
 
   campuses: [
     { name: 'Kampus 1', address: 'Jl. Kusumabangsa No. 9, Panjang Baru, Pekalongan' },
