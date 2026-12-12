@@ -101,6 +101,7 @@ export function ProfilView({ stats, vouchers }: Props) {
             </div>
 
             <button type="button" onClick={() => setEditOpen(true)} className="mt-4 w-full py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-xs font-extrabold text-slate-900 cursor-pointer">Ubah Profil</button>
+            {user.isAdmin && <Link href="/admin" className="mt-2 w-full py-2.5 rounded-xl bg-cyanBrand hover:bg-cyanBrand-dark text-white text-xs font-extrabold inline-flex items-center justify-center gap-2"><ShieldCheck className="w-3.5 h-3.5" /> Admin</Link>}
           </div>
 
           <div className="bg-white rounded-2xl border border-cardBorder divide-y divide-slate-200 overflow-hidden">

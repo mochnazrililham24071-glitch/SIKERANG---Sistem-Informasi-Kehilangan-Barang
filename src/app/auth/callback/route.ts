@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from 'next/server';
 import type { EmailOtpType } from '@supabase/supabase-js';
 import { createClient } from '@/lib/supabase/server';
 import { safeRedirect } from '@/lib/format';
+import { isCampusEmail } from '@/lib/constants';
 
 /** Tujuan tautan email (konfirmasi, reset password) & OAuth Google. */
 export async function GET(request: NextRequest) {
@@ -20,6 +21,13 @@ export async function GET(request: NextRequest) {
     ok = !(await supabase.auth.verifyOtp({ type, token_hash: tokenHash })).error;
   }
 
-  if (ok) return NextResponse.redirect(`${origin}${next}`);
+  if (ok) {
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user?.email || !isCampusEmail(user.email)) {
+      await supabase.auth.signOut();
+      return NextResponse.redirect(`${origin}/login?error=campus-only`);
+    }
+    return NextResponse.redirect(`${origin}${next}`);
+  }
   return NextResponse.redirect(`${origin}/login?error=callback`);
 }

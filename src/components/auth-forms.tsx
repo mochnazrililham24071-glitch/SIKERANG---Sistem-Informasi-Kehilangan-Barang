@@ -34,6 +34,7 @@ export function LoginForm({ redirect, notice }: { redirect: string; notice?: str
       <div className="text-center">
         <h1 className="text-[24px] font-extrabold text-slate-900 tracking-tight">Masuk</h1>
         <p className="text-xs sm:text-sm text-slate-500 mt-0.5">Masuk untuk melapor, mengklaim, dan mengumpulkan poin.</p>
+        <p className="text-[11px] font-semibold text-cyanBrand-dark mt-2">Khusus email @mhs.uingusdur.ac.id atau @uingusdur.ac.id</p>
       </div>
       {notice && <Alert kind="error">{notice}</Alert>}
       <GoogleButton redirect={redirect} />
@@ -78,6 +79,7 @@ export function RegisterForm({ redirect }: { redirect: string }) {
       <div className="text-center">
         <h1 className="text-[24px] font-extrabold text-slate-900 tracking-tight">Daftar</h1>
         <p className="text-xs sm:text-sm text-slate-500 mt-0.5">Buat akun SIKERANG untuk civitas akademika UIN Gus Dur.</p>
+        <p className="text-[11px] font-semibold text-cyanBrand-dark mt-2">Pendaftaran hanya untuk email @mhs.uingusdur.ac.id atau @uingusdur.ac.id</p>
       </div>
       <GoogleButton redirect={redirect} />
       <Divider />

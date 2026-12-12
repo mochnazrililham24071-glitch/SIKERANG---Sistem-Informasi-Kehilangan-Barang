@@ -3,7 +3,7 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { CHECKED_HEADER, UID_HEADER } from '@/lib/auth-headers';
 
 // Halaman yang butuh login. Beranda, Katalog, detail barang & Peta tetap publik (mode baca).
-const PROTECTED_PREFIXES = ['/laporkan', '/aktivitas', '/profil', '/chat'];
+const PROTECTED_PREFIXES = ['/laporkan', '/aktivitas', '/profil', '/chat', '/admin'];
 const AUTH_PAGES = ['/login', '/register'];
 
 // Dengan header internal (lib/auth-headers.ts) layout/halaman tidak perlu memanggil Supabase Auth lagi

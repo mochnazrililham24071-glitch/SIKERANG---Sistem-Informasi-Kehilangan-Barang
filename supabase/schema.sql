@@ -21,6 +21,7 @@ create table if not exists public.profiles (
   is_verified_campus  boolean     not null default false,   -- true bila email kampus & sudah dikonfirmasi
   points              integer     not null default 0 check (points >= 0),
   verified_returns    integer     not null default 0 check (verified_returns >= 0),
+  role                text        not null default 'USER' check (role in ('USER', 'ADMIN')),
   created_at          timestamptz not null default now()
 );
 
@@ -35,7 +36,8 @@ declare
   v_email text := lower(coalesce(new.email, ''));
   v_campus boolean := (v_email like '%@mhs.uingusdur.ac.id' or v_email like '%@uingusdur.ac.id');
 begin
-  insert into public.profiles (id, full_name, email, nim_nip, phone, avatar_url, is_verified_campus)
+  if not v_campus then raise exception 'Hanya email institusi UIN Gus Dur yang diperbolehkan.'; end if;
+  insert into public.profiles (id, full_name, email, nim_nip, phone, avatar_url, is_verified_campus, role)
   values (
     new.id,
     coalesce(
@@ -48,7 +50,8 @@ begin
     nullif(new.raw_user_meta_data ->> 'phone', ''),
     nullif(new.raw_user_meta_data ->> 'avatar_url', ''),
     -- lencana kampus hanya bila email sudah terkonfirmasi (mencegah klaim domain palsu)
-    (v_campus and new.email_confirmed_at is not null)
+    (v_campus and new.email_confirmed_at is not null),
+    case when v_email = 'moch.nazril.ilham24071@mhs.uingusdur.ac.id' then 'ADMIN' else 'USER' end
   )
   on conflict (id) do nothing;
   return new;

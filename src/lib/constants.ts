@@ -77,5 +77,11 @@ export function isCampusEmail(email: string): boolean {
   return CAMPUS_EMAIL_DOMAINS.some((d) => e.endsWith(d));
 }
 
+/** Satu-satunya akun yang memperoleh akses Panel Admin. */
+export const ADMIN_EMAIL = 'moch.nazril.ilham24071@mhs.uingusdur.ac.id';
+export function isAdminEmail(email: string): boolean {
+  return email.trim().toLowerCase() === ADMIN_EMAIL;
+}
+
 export const VOUCHER_POINTS_COST = 200;
 export const POINTS_PER_RETURN = 20;

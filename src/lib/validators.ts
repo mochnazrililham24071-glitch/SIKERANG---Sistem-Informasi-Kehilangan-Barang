@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { CATEGORY_NAMES, findBuilding } from './constants';
+import { CATEGORY_NAMES, findBuilding, isCampusEmail } from './constants';
 
 const phoneRaw = z
   .string({ required_error: 'Nomor WhatsApp wajib diisi' })
@@ -13,7 +13,7 @@ export const optionalPhoneSchema = z
   .refine((v) => v === '' || /^08[1-9][0-9]{7,11}$/.test(v), 'Gunakan format nomor aktif 08xx');
 
 export const loginSchema = z.object({
-  email: z.string().trim().toLowerCase().email('Email tidak valid'),
+  email: z.string().trim().toLowerCase().email('Email tidak valid').refine(isCampusEmail, 'Gunakan email @mhs.uingusdur.ac.id atau @uingusdur.ac.id'),
   password: z.string().min(1, 'Password wajib diisi'),
 });
 
@@ -27,7 +27,7 @@ export const registerSchema = z
       .regex(/^[0-9A-Za-z.\-\s]*$/, 'NIM/NIP hanya boleh huruf, angka, titik, dan strip')
       .optional()
       .or(z.literal('')),
-    email: z.string().trim().toLowerCase().email('Email tidak valid'),
+    email: z.string().trim().toLowerCase().email('Email tidak valid').refine(isCampusEmail, 'Gunakan email @mhs.uingusdur.ac.id atau @uingusdur.ac.id'),
     phone: phoneRaw,
     password: z
       .string()
@@ -38,7 +38,7 @@ export const registerSchema = z
   })
   .refine((d) => d.password === d.confirm_password, { path: ['confirm_password'], message: 'Konfirmasi password tidak sama' });
 
-export const forgotSchema = z.object({ email: z.string().trim().toLowerCase().email('Email tidak valid') });
+export const forgotSchema = z.object({ email: z.string().trim().toLowerCase().email('Email tidak valid').refine(isCampusEmail, 'Gunakan email kampus yang diizinkan') });
 
 export const resetSchema = z
   .object({

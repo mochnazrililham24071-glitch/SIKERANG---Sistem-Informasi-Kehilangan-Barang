@@ -6,6 +6,7 @@ import { CHECKED_HEADER, UID_HEADER } from '@/lib/auth-headers';
 import { createClient } from '@/lib/supabase/server';
 import { createAdminClient } from '@/lib/supabase/admin';
 import type { AppUser, PublicItem } from '@/lib/types';
+import { isAdminEmail } from '@/lib/constants';
 
 /**
  * Kolom items yang BOLEH dibaca publik. `secret_hint` sengaja tidak ada di sini,
@@ -50,6 +51,7 @@ export const getCurrentUser = cache(async (): Promise<AppUser | null> => {
     points: p?.points ?? 0,
     verifiedReturns: p?.verified_returns ?? 0,
     isVerifiedCampus: !!p?.is_verified_campus,
+    isAdmin: isAdminEmail(p?.email || ''),
   };
 });
 

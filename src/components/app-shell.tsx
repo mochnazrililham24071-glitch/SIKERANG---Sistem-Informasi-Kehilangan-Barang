@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
-import { ChevronLeft, History, Home, LayoutGrid, MapPin, Moon, PlusSquare, Sun, User, X, type LucideIcon } from 'lucide-react';
+import { ChevronLeft, History, Home, LayoutGrid, MapPin, Moon, PlusSquare, ShieldCheck, Sun, User, X, type LucideIcon } from 'lucide-react';
 import { SikerangMark } from './svg/sikerang-mark';
 import { UserAvatar } from './ui';
 import { useTheme, useUser } from './providers';
@@ -27,6 +27,8 @@ const NAV: NavItem[] = [
   { key: 'peta', href: '/peta', label: 'Peta Kampus', fanLabel: 'Peta', icon: MapPin, fanX: 88, fanY: -92 },
   { key: 'profil', href: '/profil', label: 'Profil Pengguna', fanLabel: 'Profil', icon: User, fanX: 124, fanY: -36 },
 ];
+
+const ADMIN_NAV: NavItem = { key: 'admin', href: '/admin', label: 'Panel Admin', fanLabel: 'Admin', icon: ShieldCheck, fanX: 0, fanY: -170 };
 
 // Halaman turunan Profil: tab Profil tetap menyala
 const PROFIL_CHILDREN = ['/poin-hadiah', '/tentang', '/kebijakan-privasi'];
@@ -137,6 +139,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             {NAV.filter((n) => n.key === 'profil').map((n) => (
               <DesktopNavLink key={n.key} item={n} active={isActive(pathname, n.href)} collapsed={collapsed} />
             ))}
+            {user?.isAdmin && <DesktopNavLink item={ADMIN_NAV} active={isActive(pathname, ADMIN_NAV.href)} collapsed={collapsed} />}
           </div>
         </aside>
 

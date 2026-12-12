@@ -41,6 +41,7 @@ export interface AppUser {
   points: number;
   verifiedReturns: number;
   isVerifiedCampus: boolean;
+  isAdmin: boolean;
 }
 
 export interface VoucherRow {
