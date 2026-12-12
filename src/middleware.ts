@@ -1,13 +1,11 @@
 import { createServerClient, type SetAllCookies } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
 import { CHECKED_HEADER, UID_HEADER } from '@/lib/auth-headers';
+import { isCampusEmail } from '@/lib/constants';
 
 // Halaman yang butuh login. Beranda, Katalog, detail barang & Peta tetap publik (mode baca).
 const PROTECTED_PREFIXES = ['/laporkan', '/aktivitas', '/profil', '/chat', '/admin'];
 const AUTH_PAGES = ['/login', '/register'];
-
-// Dengan header internal (lib/auth-headers.ts) layout/halaman tidak perlu memanggil Supabase Auth lagi
-// → perpindahan tab jauh lebih cepat.
 
 type CookieToSet = { name: string; value: string; options?: Record<string, unknown> };
 
@@ -27,7 +25,7 @@ export async function middleware(request: NextRequest) {
       },
       setAll(cookiesToSet: Parameters<SetAllCookies>[0]) {
         cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
-        requestHeaders.set('cookie', request.headers.get('cookie') ?? ''); // token hasil refresh ikut terbaca server components
+        requestHeaders.set('cookie', request.headers.get('cookie') ?? '');
         pendingCookies = cookiesToSet as CookieToSet[];
       },
     },
@@ -41,15 +39,24 @@ export async function middleware(request: NextRequest) {
     return res;
   };
 
-  // Tamu (tanpa cookie sesi Supabase) tidak perlu perjalanan jaringan ke Supabase Auth sama sekali.
   const hasAuthCookie = request.cookies.getAll().some((c) => /^sb-.+-auth-token/.test(c.name));
   let userId: string | null = null;
   if (hasAuthCookie) {
-    // getUser() memvalidasi token ke server Supabase (bukan sekadar membaca cookie) & me-refresh sesi.
     const {
       data: { user },
     } = await supabase.auth.getUser();
-    userId = user?.id ?? null;
+
+    if (user) {
+      // Blokir dan keluarkan paksa jika email bukan domain UIN Gus Dur
+      if (!user.email || !isCampusEmail(user.email)) {
+        await supabase.auth.signOut();
+        const url = request.nextUrl.clone();
+        url.pathname = '/login';
+        url.search = '?error=campus-only';
+        return withCookies(NextResponse.redirect(url));
+      }
+      userId = user.id;
+    }
   }
 
   const { pathname, search } = request.nextUrl;
